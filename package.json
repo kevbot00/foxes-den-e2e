@@ -1,0 +1,19 @@
+{
+  "name": "foxes-den-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Appium end-to-end tests for Foxes Den, a React Native iOS party game",
+  "scripts": {
+    "build": "LANG=en_US.UTF-8 xcodebuild -workspace \"${IMPOSTER_DIR:-../imposter}/ios/imposter.xcworkspace\" -scheme imposter -configuration Release -sdk iphonesimulator -destination \"id=${E2E_UDID:-B53AADEA-9815-49A1-B76E-87115142E5D7}\" -derivedDataPath build build -quiet",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.e2e.ts\"",
+    "typecheck": "tsc --noEmit",
+    "appium": "appium --port 4723"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "appium": "^4.0.2",
+    "appium-xcuitest-driver": "^13.8.6",
+    "typescript": "^5.9.3",
+    "webdriverio": "^10.1.0"
+  }
+}
